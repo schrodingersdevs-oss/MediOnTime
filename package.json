@@ -1,0 +1,12 @@
+
+{
+  "scripts": {
+    "dev": "vite"
+  },
+  "dependencies": {
+    "sarvam-conv-ai-sdk": "^0.0.42"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}

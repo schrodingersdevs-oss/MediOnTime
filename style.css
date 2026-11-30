@@ -1,107 +1,820 @@
-:root{--d:#0f3d3a;--t:#1f6f68;--s:#7fb8ad;--c:#fbf3e0;--k:#e07a5f}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;min-height:100vh;min-height:100dvh;font-family:Nunito,system-ui,sans-serif;color:var(--d);background:var(--c) radial-gradient(#1f6f6824 1.5px,transparent 1.6px) 0 0/18px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:max(10px,env(safe-area-inset-bottom));overflow-x:hidden}
-header{width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-h1{font:800 clamp(24px,7vw,30px) 'Baloo 2',system-ui,sans-serif;margin:0;line-height:1;min-width:0}
-h1 small{display:block;font:700 clamp(11px,3.4vw,14px) Nunito,sans-serif;color:var(--t);margin-top:2px}
-.b{font:800 clamp(18px,5.5vw,22px) 'Baloo 2',system-ui,sans-serif;border:3px solid #000;border-radius:18px;padding:clamp(8px,2.5vw,12px) clamp(16px,5vw,24px);background:var(--s);color:var(--d);box-shadow:4px 4px 0 var(--d);cursor:pointer;touch-action:manipulation}
-.b:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--d)}
-#gear{padding:0;border-radius:50%;width:clamp(48px,14vw,58px);height:clamp(48px,14vw,58px);flex-shrink:0;background:var(--t);display:grid;place-items:center}
-#gear svg{width:70%;height:70%}
-#stage{width:100%;max-width:420px;border:3px solid #000;border-radius:28px;background:#e6f1ea;box-shadow:6px 6px 0 var(--d);padding:6px}
-#stage.listen{animation:gl 2s infinite}
-#stage.sosg{animation:gs .8s infinite}
-@keyframes gl{50%{box-shadow:6px 6px 0 var(--d),0 0 28px 8px var(--s)}}
-@keyframes gs{50%{box-shadow:6px 6px 0 var(--d),0 0 30px 10px var(--k)}}
-#svg{display:block;width:100%;height:auto;max-height:50vh;max-height:50dvh}
-#cap{width:100%;max-width:520px;min-height:86px;border:3px solid #000;border-radius:20px;background:#fff;padding:12px 16px;font:800 clamp(19px,5.6vw,25px)/1.3 'Baloo 2',Nunito,sans-serif;text-align:center;box-shadow:4px 4px 0 var(--d);overflow-wrap:anywhere}
-#chip{font-weight:800;padding:6px 16px;border:3px solid #000;border-radius:99px;background:#fff;visibility:hidden}
-#chip.on{visibility:visible;background:var(--s)}
-#warn{display:none;color:#fff;background:var(--k);border:3px solid #000;border-radius:14px;padding:8px 16px;font:800 clamp(15px,4.5vw,18px) Nunito,sans-serif;cursor:pointer;text-align:center;max-width:520px}
-#card{display:none;width:100%;max-width:520px;border:3px solid #000;border-radius:20px;background:#fff;padding:14px;box-shadow:4px 4px 0 var(--d);text-align:center}
-#card p{margin:0 0 10px;font:800 clamp(19px,5.6vw,24px) 'Baloo 2',sans-serif}
-#card .b{margin:4px}
-#sosb{display:none;font:800 clamp(20px,6vw,26px) 'Baloo 2',sans-serif;text-decoration:none;color:#fff;background:var(--k);border:3px solid #000;border-radius:20px;padding:14px clamp(18px,6vw,28px);box-shadow:4px 4px 0 var(--d);text-align:center}
-#go{font-size:clamp(22px,7vw,30px);padding:16px clamp(28px,9vw,44px)}
-dialog{border:3px solid #000;border-radius:22px;background:var(--c);color:var(--d);max-width:520px;width:94%;max-height:92vh;max-height:92dvh;overflow-y:auto;box-shadow:6px 6px 0 var(--d)}
-dialog label{display:block;font-weight:800;margin:8px 0}
-dialog input{font:700 18px Nunito,sans-serif;padding:8px;border:2px solid #000;border-radius:10px;width:100%;min-width:0}
-.r{display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,110px) 64px 40px;gap:6px;margin:6px 0}
-.r input{padding:8px 6px;font-size:16px}
-.x{padding:0;font-size:18px;box-shadow:none}
-dialog .b{font-size:18px;padding:8px 16px;margin:8px 6px 0 0}
-@media(max-width:360px){.r{grid-template-columns:minmax(0,1fr) 92px 54px 36px}}
-@media(orientation:landscape) and (max-height:500px){#svg{max-height:42vh;max-height:42dvh}#cap{min-height:60px}}
 
-/* character: hidden-by-default parts */
-.pr{display:none}
+:root {
+  --d: #0f3d3a;
+  --t: #1f6f68;
+  --s: #7fb8ad;
+  --c: #fbf3e0;
+  --k: #e07a5f;
+  --medical: #d5eae2;
+  --mint: #edf7f0;
+}
 
-/* 3D feel */
-#all{transform-origin:150px 382px;transition:transform .4s;animation:bn 2.6s ease-in-out infinite}
-@keyframes bn{0%,100%{transform:scale(1.02,.97)}50%{transform:translateY(-9px) scale(.98,1.025)}}
-.face{transform:translate(calc(var(--tx,0)*1px),calc(var(--ty,0)*1px));transition:transform .15s;animation:sw 5s ease-in-out infinite alternate}
-.hl{animation:sw 5s ease-in-out infinite alternate-reverse}
-@keyframes sw{from{translate:-4px 0}to{translate:4px -2px}}
-#aL,#aR{transition:transform .4s}
-#aL{transform-origin:40px 190px}#aR{transform-origin:260px 190px}
-.eyes{transform-origin:150px 160px;animation:bl 4s infinite}
-@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-.talk #smile{transform-origin:150px 200px;animation:tk .25s infinite alternate}
-@keyframes tk{to{transform:scaleY(.45)}}
-@keyframes nod{50%{transform:translateY(9px) rotate(3deg)}}
-@keyframes tl{50%{transform:rotate(-3deg)}}
-@keyframes jp{to{transform:translateY(-16px) scale(.97,1.04)}}
-@keyframes slp{50%{transform:scale(1.02,.98)}}
-@keyframes st{50%{transform:translateY(-4px);opacity:.4}}
-#steam{animation:st 1.6s ease-in-out infinite}
+* {
+  box-sizing: border-box;
+}
 
-/* greeting: wave */
-[data-p=wave] #aR{transform:rotate(-140deg);animation:wv .5s infinite alternate}
-@keyframes wv{to{transform:rotate(-170deg)}}
-/* namaste */
-[data-p=namaste] #aL,[data-p=namaste] #aR{display:none}
-[data-p=namaste] #hands{display:block}
-[data-p=namaste] #all{animation:nod 1s 1}
-/* wink + thumbs up */
-[data-p=thumbs] #aR{transform:rotate(-25deg)}
-[data-p=thumbs] #hR{display:none}
-[data-p=thumbs] #gRt,[data-p=thumbs] #winkR{display:block}
-[data-p=thumbs] .eR{display:none}
-/* thinking */
-[data-p=think] #aR{transform:rotate(75deg)}
-[data-p=think] #all{animation:tl 2s ease-in-out infinite}
-[data-p=think] #q,[data-p=think] #frown,[data-p=sos] #frown{display:block}
-[data-p=think] #smile,[data-p=sos] #smile{display:none}
-/* celebrate + sos: arms up, fists */
-[data-p=celebrate] #aL,[data-p=sos] #aL{transform:rotate(150deg)}
-[data-p=celebrate] #aR,[data-p=sos] #aR{transform:rotate(-150deg)}
-[data-p=celebrate] #gL,[data-p=celebrate] #hR,[data-p=sos] #gL,[data-p=sos] #hR{display:none}
-[data-p=celebrate] #fL,[data-p=celebrate] #fR,[data-p=sos] #fL,[data-p=sos] #fR{display:block}
-[data-p=celebrate] #conf,[data-p=celebrate] #eyesC,[data-p=sleep] #eyesS{display:block}
-[data-p=celebrate] .eyes,[data-p=sleep] .eyes{display:none}
-[data-p=celebrate] #all{animation:jp .5s infinite alternate}
-/* pill reminder */
-[data-p=pill] #aL{transform:rotate(130deg);animation:sh .3s infinite alternate}
-@keyframes sh{to{transform:rotate(150deg)}}
-[data-p=pill] #pill{display:block}
-/* teaching: glasses, pointer, pill bubble */
-[data-p=point] #aR{transform:rotate(-40deg)}
-[data-p=point] #stick,[data-p=point] #bub,[data-p=point] #glasses{display:block}
-/* nod */
-[data-p=nod] #all{animation:nod .7s 3}
-[data-p=nod] #aL{transform:rotate(-40deg)}
-/* sleepy with coffee */
-[data-p=sleep] #cup,[data-p=sleep] #zz,[data-p=sleep] #frown{display:block}
-[data-p=sleep] #smile{display:none}
-[data-p=sleep] #aL{transform:rotate(-25deg)}
-[data-p=sleep] #all{animation:slp 4s ease-in-out infinite}
-/* peek over the desk, worried */
-[data-p=peek] #all{animation:none;transform:translateY(80px)}
-[data-p=peek] #aL,[data-p=peek] #aR,[data-p=peek] .leg,[data-p=peek] #smile{display:none}
-[data-p=peek] #desk,[data-p=peek] #deskh,[data-p=peek] #frown{display:block}
-/* clipboard only when the left arm is resting */
-[data-p=celebrate] #clip,[data-p=sos] #clip,[data-p=pill] #clip,[data-p=sleep] #clip{display:none}
-#conf rect{animation:fl 2s linear infinite}
-@keyframes fl{from{transform:translateY(-20px)}to{transform:translateY(400px)}}
-@media(prefers-reduced-motion:reduce){#all,.eyes,.face,.hl,#steam,#conf rect{animation:none}}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: Nunito, system-ui, sans-serif;
+  color: var(--d);
+
+  /* New medical background */
+  background:
+    radial-gradient(
+      ellipse at 12% 15%,
+      #b8ded0a0 0%,
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 90% 82%,
+      #e8bca044 0%,
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 80% 12%,
+      #c5e5dc80 0%,
+      transparent 28%
+    ),
+    radial-gradient(
+      #1f6f681c 1.4px,
+      transparent 1.6px
+    ) 0 0 / 22px 22px,
+    linear-gradient(
+      135deg,
+      #fff9e9,
+      #f6f3df 55%,
+      #eef5e8
+    );
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px;
+  padding-left: max(10px, env(safe-area-inset-left));
+  padding-right: max(10px, env(safe-area-inset-right));
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+
+  overflow-x: hidden;
+}
+
+/* Decorative medical background layer */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  background:
+    /* Medical cross pattern */
+    linear-gradient(
+      90deg,
+      transparent 46%,
+      #1f6f6810 46% 54%,
+      transparent 54%
+    ) 0 0 / 76px 76px,
+    linear-gradient(
+      transparent 46%,
+      #1f6f6810 46% 54%,
+      transparent 54%
+    ) 0 0 / 76px 76px,
+
+    /* Soft decorative circles */
+    radial-gradient(
+      circle at 15% 35%,
+      #ffffff70 0 5px,
+      transparent 6px
+    ),
+    radial-gradient(
+      circle at 82% 24%,
+      #7fb8ad30 0 18px,
+      transparent 19px
+    ),
+    radial-gradient(
+      circle at 92% 65%,
+      #e07a5f20 0 28px,
+      transparent 29px
+    );
+
+  opacity: 0.8;
+}
+
+/* Floating medical capsule decoration */
+body::after {
+  content: "";
+  position: fixed;
+  width: 72px;
+  height: 28px;
+  right: 7%;
+  bottom: 12%;
+  pointer-events: none;
+  z-index: 0;
+
+  border: 2px solid #1f6f6818;
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #7fb8ad22 0 50%,
+      #e07a5f18 50% 100%
+    );
+
+  transform: rotate(-35deg);
+  opacity: 0.65;
+}
+
+/* Keep the interface above background decorations */
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+h1 {
+  font: 800 clamp(24px, 7vw, 30px)
+    'Baloo 2', system-ui, sans-serif;
+  margin: 0;
+  line-height: 1;
+  min-width: 0;
+}
+
+h1 small {
+  display: block;
+  font: 700 clamp(11px, 3.4vw, 14px)
+    Nunito, sans-serif;
+  color: var(--t);
+  margin-top: 2px;
+}
+
+.b {
+  font: 800 clamp(18px, 5.5vw, 22px)
+    'Baloo 2', system-ui, sans-serif;
+
+  border: 3px solid #000;
+  border-radius: 18px;
+
+  padding:
+    clamp(8px, 2.5vw, 12px)
+    clamp(16px, 5vw, 24px);
+
+  background: var(--s);
+  color: var(--d);
+
+  box-shadow: 4px 4px 0 var(--d);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.b:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--d);
+}
+
+/* Settings button */
+#gear {
+  padding: 0;
+  border-radius: 50%;
+
+  width: clamp(48px, 14vw, 58px);
+  height: clamp(48px, 14vw, 58px);
+
+  flex-shrink: 0;
+  background: var(--t);
+
+  display: grid;
+  place-items: center;
+
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 var(--d);
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hide the old heart SVG */
+#gear svg {
+  display: none;
+}
+
+/* New gear wheel icon */
+#gear::before {
+  content: "⚙";
+  font-family: system-ui, sans-serif;
+  font-size: clamp(30px, 8vw, 36px);
+  line-height: 1;
+
+  color: #fff9e9;
+
+  display: grid;
+  place-items: center;
+
+  text-shadow: 1px 2px 0 #0f3d3a;
+  transition: transform 0.4s ease;
+}
+
+#gear:hover::before {
+  transform: rotate(45deg);
+}
+
+#gear:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--d);
+}
+
+/* Character stage */
+#stage {
+  width: 100%;
+  max-width: 420px;
+
+  border: 3px solid #000;
+  border-radius: 28px;
+
+  background: #e6f1ea;
+
+  box-shadow:
+    6px 6px 0 var(--d),
+    0 12px 30px #1f6f6815;
+
+  padding: 6px;
+}
+
+#stage.listen {
+  animation: gl 2s infinite;
+}
+
+#stage.sosg {
+  animation: gs 0.8s infinite;
+}
+
+@keyframes gl {
+  50% {
+    box-shadow:
+      6px 6px 0 var(--d),
+      0 0 28px 8px var(--s);
+  }
+}
+
+@keyframes gs {
+  50% {
+    box-shadow:
+      6px 6px 0 var(--d),
+      0 0 30px 10px var(--k);
+  }
+}
+
+#svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 50vh;
+  max-height: 50dvh;
+}
+
+/* Caption */
+#cap {
+  width: 100%;
+  max-width: 520px;
+  min-height: 86px;
+
+  border: 3px solid #000;
+  border-radius: 20px;
+
+  background: #fff;
+  padding: 12px 16px;
+
+  font: 800 clamp(19px, 5.6vw, 25px) / 1.3
+    'Baloo 2', Nunito, sans-serif;
+
+  text-align: center;
+
+  box-shadow:
+    4px 4px 0 var(--d),
+    0 8px 20px #1f6f6810;
+
+  overflow-wrap: anywhere;
+}
+
+#chip {
+  font-weight: 800;
+  padding: 6px 16px;
+
+  border: 3px solid #000;
+  border-radius: 99px;
+
+  background: #fff;
+  visibility: hidden;
+}
+
+#chip.on {
+  visibility: visible;
+  background: var(--s);
+}
+
+#warn {
+  display: none;
+  color: #fff;
+  background: var(--k);
+
+  border: 3px solid #000;
+  border-radius: 14px;
+
+  padding: 8px 16px;
+
+  font: 800 clamp(15px, 4.5vw, 18px)
+    Nunito, sans-serif;
+
+  cursor: pointer;
+  text-align: center;
+  max-width: 520px;
+}
+
+#card {
+  display: none;
+  width: 100%;
+  max-width: 520px;
+
+  border: 3px solid #000;
+  border-radius: 20px;
+
+  background: #fff;
+  padding: 14px;
+
+  box-shadow: 4px 4px 0 var(--d);
+  text-align: center;
+}
+
+#card p {
+  margin: 0 0 10px;
+  font: 800 clamp(19px, 5.6vw, 24px)
+    'Baloo 2', sans-serif;
+}
+
+#card .b {
+  margin: 4px;
+}
+
+#sosb {
+  display: none;
+
+  font: 800 clamp(20px, 6vw, 26px)
+    'Baloo 2', sans-serif;
+
+  text-decoration: none;
+  color: #fff;
+  background: var(--k);
+
+  border: 3px solid #000;
+  border-radius: 20px;
+
+  padding: 14px clamp(18px, 6vw, 28px);
+
+  box-shadow: 4px 4px 0 var(--d);
+  text-align: center;
+}
+
+#go {
+  font-size: clamp(22px, 7vw, 30px);
+  padding: 16px clamp(28px, 9vw, 44px);
+}
+
+/* Settings dialog */
+dialog {
+  border: 3px solid #000;
+  border-radius: 22px;
+
+  background: var(--c);
+  color: var(--d);
+
+  max-width: 520px;
+  width: 94%;
+
+  max-height: 92vh;
+  max-height: 92dvh;
+
+  overflow-y: auto;
+
+  box-shadow:
+    6px 6px 0 var(--d),
+    0 15px 40px #0f3d3a25;
+}
+
+dialog label {
+  display: block;
+  font-weight: 800;
+  margin: 8px 0;
+}
+
+dialog input {
+  font: 700 18px Nunito, sans-serif;
+  padding: 8px;
+
+  border: 2px solid #000;
+  border-radius: 10px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.r {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(92px, 110px)
+    64px
+    40px;
+
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.r input {
+  padding: 8px 6px;
+  font-size: 16px;
+}
+
+.x {
+  padding: 0;
+  font-size: 18px;
+  box-shadow: none;
+}
+
+dialog .b {
+  font-size: 18px;
+  padding: 8px 16px;
+  margin: 8px 6px 0 0;
+}
+
+/* Small screens */
+@media (max-width: 360px) {
+  .r {
+    grid-template-columns:
+      minmax(0, 1fr)
+      92px
+      54px
+      36px;
+  }
+}
+
+/* Landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+  #svg {
+    max-height: 42vh;
+    max-height: 42dvh;
+  }
+
+  #cap {
+    min-height: 60px;
+  }
+}
+
+/* Character: hidden-by-default parts */
+.pr {
+  display: none;
+}
+
+/* 3D character feel */
+#all {
+  transform-origin: 150px 382px;
+  transition: transform 0.4s;
+  animation: bn 2.6s ease-in-out infinite;
+}
+
+@keyframes bn {
+  0%, 100% {
+    transform: scale(1.02, 0.97);
+  }
+
+  50% {
+    transform: translateY(-9px) scale(0.98, 1.025);
+  }
+}
+
+.face {
+  transform: translate(
+    calc(var(--tx, 0) * 1px),
+    calc(var(--ty, 0) * 1px)
+  );
+
+  transition: transform 0.15s;
+  animation: sw 5s ease-in-out infinite alternate;
+}
+
+.hl {
+  animation: sw 5s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes sw {
+  from {
+    translate: -4px 0;
+  }
+
+  to {
+    translate: 4px -2px;
+  }
+}
+
+#aL,
+#aR {
+  transition: transform 0.4s;
+}
+
+#aL {
+  transform-origin: 40px 190px;
+}
+
+#aR {
+  transform-origin: 260px 190px;
+}
+
+.eyes {
+  transform-origin: 150px 160px;
+  animation: bl 4s infinite;
+}
+
+@keyframes bl {
+  0%, 94%, 100% {
+    transform: scaleY(1);
+  }
+
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+.talk #smile {
+  transform-origin: 150px 200px;
+  animation: tk 0.25s infinite alternate;
+}
+
+@keyframes tk {
+  to {
+    transform: scaleY(0.45);
+  }
+}
+
+@keyframes nod {
+  50% {
+    transform: translateY(9px) rotate(3deg);
+  }
+}
+
+@keyframes tl {
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes jp {
+  to {
+    transform: translateY(-16px) scale(0.97, 1.04);
+  }
+}
+
+@keyframes slp {
+  50% {
+    transform: scale(1.02, 0.98);
+  }
+}
+
+@keyframes st {
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.4;
+  }
+}
+
+#steam {
+  animation: st 1.6s ease-in-out infinite;
+}
+
+/* Greeting: wave */
+[data-p="wave"] #aR {
+  transform: rotate(-140deg);
+  animation: wv 0.5s infinite alternate;
+}
+
+@keyframes wv {
+  to {
+    transform: rotate(-170deg);
+  }
+}
+
+/* Namaste */
+[data-p="namaste"] #aL,
+[data-p="namaste"] #aR {
+  display: none;
+}
+
+[data-p="namaste"] #hands {
+  display: block;
+}
+
+[data-p="namaste"] #all {
+  animation: nod 1s 1;
+}
+
+/* Wink + thumbs up */
+[data-p="thumbs"] #aR {
+  transform: rotate(-25deg);
+}
+
+[data-p="thumbs"] #hR {
+  display: none;
+}
+
+[data-p="thumbs"] #gRt,
+[data-p="thumbs"] #winkR {
+  display: block;
+}
+
+[data-p="thumbs"] .eR {
+  display: none;
+}
+
+/* Thinking */
+[data-p="think"] #aR {
+  transform: rotate(75deg);
+}
+
+[data-p="think"] #all {
+  animation: tl 2s ease-in-out infinite;
+}
+
+[data-p="think"] #q,
+[data-p="think"] #frown,
+[data-p="sos"] #frown {
+  display: block;
+}
+
+[data-p="think"] #smile,
+[data-p="sos"] #smile {
+  display: none;
+}
+
+/* Celebrate + SOS */
+[data-p="celebrate"] #aL,
+[data-p="sos"] #aL {
+  transform: rotate(150deg);
+}
+
+[data-p="celebrate"] #aR,
+[data-p="sos"] #aR {
+  transform: rotate(-150deg);
+}
+
+[data-p="celebrate"] #gL,
+[data-p="celebrate"] #hR,
+[data-p="sos"] #gL,
+[data-p="sos"] #hR {
+  display: none;
+}
+
+[data-p="celebrate"] #fL,
+[data-p="celebrate"] #fR,
+[data-p="sos"] #fL,
+[data-p="sos"] #fR {
+  display: block;
+}
+
+[data-p="celebrate"] #conf,
+[data-p="celebrate"] #eyesC,
+[data-p="sleep"] #eyesS {
+  display: block;
+}
+
+[data-p="celebrate"] .eyes,
+[data-p="sleep"] .eyes {
+  display: none;
+}
+
+[data-p="celebrate"] #all {
+  animation: jp 0.5s infinite alternate;
+}
+
+/* Pill reminder */
+[data-p="pill"] #aL {
+  transform: rotate(130deg);
+  animation: sh 0.3s infinite alternate;
+}
+
+@keyframes sh {
+  to {
+    transform: rotate(150deg);
+  }
+}
+
+[data-p="pill"] #pill {
+  display: block;
+}
+
+/* Teaching */
+[data-p="point"] #aR {
+  transform: rotate(-40deg);
+}
+
+[data-p="point"] #stick,
+[data-p="point"] #bub,
+[data-p="point"] #glasses {
+  display: block;
+}
+
+/* Nod */
+[data-p="nod"] #all {
+  animation: nod 0.7s 3;
+}
+
+[data-p="nod"] #aL {
+  transform: rotate(-40deg);
+}
+
+/* Sleepy with coffee */
+[data-p="sleep"] #cup,
+[data-p="sleep"] #zz,
+[data-p="sleep"] #frown {
+  display: block;
+}
+
+[data-p="sleep"] #smile {
+  display: none;
+}
+
+[data-p="sleep"] #aL {
+  transform: rotate(-25deg);
+}
+
+[data-p="sleep"] #all {
+  animation: slp 4s ease-in-out infinite;
+}
+
+/* Peek over the desk */
+[data-p="peek"] #all {
+  animation: none;
+  transform: translateY(80px);
+}
+
+[data-p="peek"] #aL,
+[data-p="peek"] #aR,
+[data-p="peek"] .leg,
+[data-p="peek"] #smile {
+  display: none;
+}
+
+[data-p="peek"] #desk,
+[data-p="peek"] #deskh,
+[data-p="peek"] #frown {
+  display: block;
+}
+
+/* Clipboard */
+[data-p="celebrate"] #clip,
+[data-p="sos"] #clip,
+[data-p="pill"] #clip,
+[data-p="sleep"] #clip {
+  display: none;
+}
+
+#conf rect {
+  animation: fl 2s linear infinite;
+}
+
+@keyframes fl {
+  from {
+    transform: translateY(-20px);
+  }
+
+  to {
+    transform: translateY(400px);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #all,
+  .eyes,
+  .face,
+  .hl,
+  #steam,
+  #conf rect,
+  #gear::before {
+    animation: none;
+    transition: none;
+  }
+}
