@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MedionTime – Your AI Health Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+ <h1>MedionTime<small>A little medicine, a lot of care.</small></h1>
+ <button id="gear" class="b" aria-label="Parent settings"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#fbf3e0" stroke-width="4" stroke-dasharray="4 5"/><path d="M24 36C10 27 11 14 19 14c3 0 5 2 5 5 0-3 2-5 5-5 8 0 9 13-5 22z" fill="#fbf3e0"/></svg></button>
+</header>
+
+<div id="stage">
+<svg id="svg" viewBox="-40 0 400 400" data-p="idle" role="img" aria-label="Aarogya the clock nurse">
+ <defs>
+  <radialGradient id="gR" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#3b9a90"/><stop offset=".55" stop-color="#1f6f68"/><stop offset="1" stop-color="#0a2e2b"/></radialGradient>
+  <radialGradient id="gF" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset=".7" stop-color="#fbf3e0"/><stop offset="1" stop-color="#e8d8b4"/></radialGradient>
+  <radialGradient id="gW" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d4dfda"/></radialGradient>
+  <radialGradient id="gT" cx=".3" cy=".25" r="1"><stop offset="0" stop-color="#2f8f86"/><stop offset="1" stop-color="#0f4a45"/></radialGradient>
+  <radialGradient id="gS" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9aa8a5"/></radialGradient>
+  <!-- white cartoon glove: wrist at 0,0, fingers point down -->
+  <g id="gl" stroke="#111" stroke-width="2.5" fill="url(#gW)">
+   <ellipse cx="-8" cy="31" rx="4.5" ry="8"/><ellipse cx="0" cy="33" rx="4.5" ry="9"/><ellipse cx="8" cy="31" rx="4.5" ry="8"/>
+   <ellipse cx="14" cy="17" rx="4.5" ry="8" transform="rotate(-35 14 17)"/>
+   <ellipse cx="0" cy="19" rx="13" ry="12"/><path d="M-8 0H8L12 10H-12Z"/>
+  </g>
+  <g id="fi" stroke="#111" stroke-width="2.5" fill="url(#gW)">
+   <ellipse cx="0" cy="19" rx="13" ry="12"/><path d="M-6 14v10M1 13v11M7 14v10" fill="none"/><path d="M-8 0H8L12 10H-12Z"/>
+  </g>
+  <g id="gth" stroke="#111" stroke-width="2.5" fill="url(#gW)">
+   <ellipse cx="0" cy="24" rx="13" ry="11"/><path d="M-6 22h12M-6 28h12" fill="none"/><ellipse cx="-2" cy="9" rx="5" ry="11"/><path d="M-8 0H8L12 8H-12Z"/>
+  </g>
+  <!-- sneaker (left foot, toe points left) -->
+  <g id="sh" stroke="#111" stroke-width="3.5" stroke-linejoin="round">
+   <rect x="80" y="358" width="70" height="13" rx="6.5" fill="#fbf3e0"/>
+   <path d="M104 338Q126 332 138 346Q152 352 150 360H86Q80 346 104 338Z" fill="url(#gT)"/>
+   <path d="M86 360Q82 347 98 343Q104 352 108 360Z" fill="#fbf3e0" stroke-width="3"/>
+   <path d="M121 353h10M126 348v10" stroke="#fbf3e0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </g>
+ </defs>
+ <ellipse cx="150" cy="382" rx="90" ry="10" fill="#0f3d3a33"/>
+ <g id="all">
+  <g class="leg"><path d="M125 285L120 345M175 285L180 345" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+   <use href="#sh"/><use href="#sh" transform="translate(300 0) scale(-1 1)"/></g>
+
+  <!-- clock body: depth, rim, face -->
+  <circle cx="158" cy="180" r="115" fill="#082826" stroke="#111" stroke-width="5"/>
+  <circle cx="150" cy="170" r="115" fill="url(#gR)" stroke="#111" stroke-width="5"/>
+  <path class="hl" d="M62 112Q80 64 130 50" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+  <circle cx="150" cy="170" r="96" fill="url(#gF)" stroke="#0a2e2b" stroke-width="3"/>
+  <g class="face">
+   <g id="ticks" stroke="#1f6f68" stroke-width="5" stroke-linecap="round"></g>
+   <g class="eyes">
+    <ellipse cx="118" cy="160" rx="13" ry="21" fill="#111"/><ellipse cx="114" cy="152" rx="4" ry="6" fill="#fff"/>
+    <path d="M106 142l-9-4M110 137l-6-8M117 135l-2-10" stroke="#111" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <g class="eR"><ellipse cx="182" cy="160" rx="13" ry="21" fill="#111"/><ellipse cx="178" cy="152" rx="4" ry="6" fill="#fff"/>
+    <path d="M194 142l9-4M190 137l6-8M183 135l2-10" stroke="#111" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+   </g>
+   <path id="winkR" class="pr" d="M168 162Q182 148 196 162" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+   <g id="eyesC" class="pr" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"><path d="M104 162Q118 148 132 162"/><path d="M168 162Q182 148 196 162"/></g>
+   <g id="eyesS" class="pr" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"><path d="M104 158Q118 172 132 158"/><path d="M168 158Q182 172 196 158"/></g>
+   <g id="glasses" class="pr" fill="#fff" fill-opacity=".18" stroke="#111" stroke-width="4"><circle cx="118" cy="160" r="25"/><circle cx="182" cy="160" r="25"/><path d="M143 158h14" fill="none"/></g>
+   <circle cx="92" cy="195" r="11" fill="#e07a5f" opacity=".55"/><circle cx="208" cy="195" r="11" fill="#e07a5f" opacity=".55"/>
+   <g id="smile"><path d="M118 200Q150 252 182 200Z" fill="#111" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M134 222Q150 238 166 222Q150 214 134 222Z" fill="#e07a5f"/></g>
+   <path id="frown" class="pr" d="M128 224Q150 202 172 224" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- nurse cap -->
+  <g transform="rotate(-6 150 60)">
+   <path d="M90 72Q96 22 150 18Q204 22 210 72Z" fill="url(#gF)" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M90 72Q150 92 210 72L206 84Q150 100 94 84Z" fill="#eadcbc" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+   <rect x="142" y="30" width="16" height="34" rx="3" fill="url(#gT)"/><rect x="133" y="39" width="34" height="16" rx="3" fill="url(#gT)"/>
+  </g>
+
+  <!-- stethoscope -->
+  <g id="steth" fill="none" stroke-linecap="round">
+   <path d="M226 80C256 100 272 140 266 190C270 235 262 262 238 274" stroke="#222" stroke-width="6"/>
+   <path d="M246 100C262 122 268 156 266 190" stroke="#222" stroke-width="6"/>
+   <path d="M226 80C256 100 272 140 266 190C270 235 262 262 238 274" stroke="#8a9a97" stroke-width="1.5" opacity=".6"/>
+   <circle cx="226" cy="80" r="4.5" fill="url(#gS)" stroke="#111" stroke-width="2"/><circle cx="246" cy="100" r="4.5" fill="url(#gS)" stroke="#111" stroke-width="2"/>
+   <circle cx="232" cy="281" r="13" fill="url(#gS)" stroke="#111" stroke-width="4"/><circle cx="232" cy="281" r="5.5" fill="#1f6f68" stroke="#111" stroke-width="2"/>
+  </g>
+
+  <!-- left arm: clipboard + glove -->
+  <g id="aL"><path d="M34 185Q6 212 20 258" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/>
+   <g id="clip"><g transform="rotate(-10 30 272)"><rect x="2" y="236" width="56" height="74" rx="6" fill="url(#gT)" stroke="#111" stroke-width="3.5"/><rect x="19" y="229" width="22" height="12" rx="3" fill="#c9cfcd" stroke="#111" stroke-width="3"/><path d="M30 262v22M19 273h22" stroke="#fbf3e0" stroke-width="7" stroke-linecap="round"/></g></g>
+   <use id="gL" href="#gl" x="20" y="256"/><use id="fL" class="pr" href="#fi" x="20" y="256"/>
+   <g id="pill" class="pr"><g transform="rotate(-30 22 296)"><rect x="5" y="289" width="34" height="14" rx="7" fill="#fff" stroke="#111" stroke-width="3"/><path d="M22 289h10a7 7 0 0 1 0 14H22z" fill="#e07a5f" stroke="#111" stroke-width="3"/></g></g>
+   <g id="cup" class="pr"><path d="M2 276h28v18q0 6-6 6H8q-6 0-6-6z" fill="url(#gT)" stroke="#111" stroke-width="3"/><path d="M30 281q10 0 10 8t-10 8" fill="none" stroke="#111" stroke-width="3"/><path d="M12 288h8M16 284v8" stroke="#fbf3e0" stroke-width="2.5"/><path id="steam" d="M10 268q-6-8 0-16M22 268q-6-8 0-16" stroke="#7fb8ad" fill="none" stroke-width="3" stroke-linecap="round"/></g></g>
+
+  <!-- right arm: open glove (id hR), thumbs-up, fist, pointer -->
+  <g id="aR"><path d="M266 185Q294 212 280 258" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/>
+   <line id="stick" class="pr" x1="280" y1="274" x2="322" y2="258" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+   <use id="hR" href="#gl" x="280" y="256"/><use id="gRt" class="pr" href="#gth" x="280" y="256"/><use id="fR" class="pr" href="#fi" x="280" y="256"/></g>
+
+  <!-- namaste -->
+  <g id="hands" class="pr"><path d="M34 185Q40 255 140 272M266 185Q260 255 160 272" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/>
+   <use href="#gl" transform="translate(143 280) rotate(172)"/><use href="#gl" transform="translate(157 280) rotate(188)"/></g>
+ </g>
+
+ <!-- peek-over-desk -->
+ <rect id="desk" class="pr" x="-40" y="350" width="400" height="50" fill="#b98a62" stroke="#111" stroke-width="4"/>
+ <g id="deskh" class="pr"><use href="#gl" transform="translate(92 372) rotate(180)"/><use href="#gl" transform="translate(208 372) rotate(180)"/></g>
+
+ <text id="q" class="pr" x="250" y="80" font-size="64" font-weight="800" fill="#1f6f68">?</text>
+ <text id="zz" class="pr" x="240" y="60" font-size="40" font-weight="800" fill="#1f6f68">z z</text>
+ <g id="bub" class="pr"><rect x="268" y="70" width="90" height="90" rx="14" fill="#cfe9e2" stroke="#111" stroke-width="3.5"/><text x="313" y="102" text-anchor="middle" font-size="26">💊</text><text id="bt2" x="313" y="128" text-anchor="middle" font-size="18" font-weight="800" fill="#0f3d3a"></text><text id="bt3" x="313" y="150" text-anchor="middle" font-size="13" font-weight="800" fill="#0f3d3a"></text></g>
+ <g id="conf" class="pr"></g>
+</svg>
+</div>
+
+<button id="go" class="b">▶ Start</button>
+<div id="chip">🎙</div>
+<div id="warn">Please allow microphone</div>
+<div id="cap" aria-live="polite">Namaste 🙏</div>
+
+<div id="langChoices" style="display:none;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px auto;">
+  <button class="b" onclick="setLang('en')">English</button>
+  <button class="b" onclick="setLang('hi')">हिंदी</button>
+  <button class="b" onclick="setLang('mr')">मराठी</button>
+</div>
+<div id="card"><p id="ct"></p><button id="ctk" class="b">Taken</button><button id="clt" class="b" style="background:#fbf3e0">Later</button></div>
+<a id="sosb" href="tel:112">📞 Call for help</a>
+
+<dialog id="dlg"><h2 style="margin:0 0 6px;font-family:'Baloo 2',sans-serif">Parent Settings</h2>
+ <label>Person's name (used in questions)<input id="sn" autocomplete="off"></label>
+ <label>Emergency number<input id="se" inputmode="tel" autocomplete="off"></label>
+ <b>Medicines (name · time · stock)</b><div id="ml"></div>
+ <button class="b" id="add">+ Medicine</button><button class="b" id="sv">Save</button>
+</dialog>
+
+<script src="script.js"></script>
+<script>/* 3D parallax: the face slides slightly toward the pointer */
+(()=>{const s=document.getElementById('svg');addEventListener('pointermove',e=>{s.style.setProperty('--tx',((e.clientX/innerWidth-.5)*12).toFixed(1));s.style.setProperty('--ty',((e.clientY/innerHeight-.5)*6).toFixed(1))})})();</script>
+</body></html>
